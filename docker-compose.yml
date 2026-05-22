@@ -1,0 +1,8 @@
+services:
+  # Weather Web Application Service
+  weather-app:
+    build: .
+    container_name: weather-app-container
+    ports:
+      - "8090:80"
+    restart: always

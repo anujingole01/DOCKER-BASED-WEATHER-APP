@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkySync | Premium Weather Dashboard</title>
+  <!-- Google Fonts - Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Custom Styling -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background Decorative Animated Blobs -->
+  <div class="blob-container">
+    <div class="blob blob-blue"></div>
+    <div class="blob blob-purple"></div>
+  </div>
+
+  <main class="app-container">
+    <div class="weather-card">
+      <!-- App Header -->
+      <header class="card-header">
+        <div class="brand">
+          <i data-lucide="cloud-lightning" class="brand-icon"></i>
+          <h1>SkySync</h1>
+        </div>
+        <p class="tagline">Containerized Weather Portal</p>
+      </header>
+
+      <!-- Search Section -->
+      <div class="search-box">
+        <input type="text" id="city-input" placeholder="Enter city name..." autocomplete="off" aria-label="City Name">
+        <button id="search-btn" aria-label="Search Weather">
+          <i data-lucide="search"></i>
+        </button>
+      </div>
+
+      <!-- Dynamic Weather Results Area -->
+      <div id="weather-display" class="display-area">
+        
+        <!-- Initial Welcome Screen -->
+        <div class="state-view welcome-state" id="state-welcome">
+          <div class="animated-illustration">
+            <i data-lucide="cloud-sun" class="welcome-icon"></i>
+          </div>
+          <h3>Ready to Explore?</h3>
+          <p>Enter any city name above to fetch real-time, hyper-accurate weather reports served directly from OpenWeather.</p>
+          <div class="popular-cities">
+            <button class="city-chip" onclick="searchPopular('London')">London</button>
+            <button class="city-chip" onclick="searchPopular('New York')">New York</button>
+            <button class="city-chip" onclick="searchPopular('Tokyo')">Tokyo</button>
+          </div>
+        </div>
+
+        <!-- Skeleton Loading State (Hidden by default) -->
+        <div class="state-view loading-state d-none" id="state-loading">
+          <div class="skeleton pulse-circle"></div>
+          <div class="skeleton pulse-text-lg"></div>
+          <div class="skeleton pulse-text-md"></div>
+          <div class="skeleton-grid">
+            <div class="skeleton pulse-card"></div>
+            <div class="skeleton pulse-card"></div>
+          </div>
+        </div>
+
+        <!-- Weather Results Details (Hidden by default) -->
+        <div class="state-view weather-result-state d-none" id="state-weather-results">
+          <div class="weather-info-primary">
+            <div class="weather-icon-wrapper" id="weather-icon-container">
+              <!-- Instantiated dynamically -->
+              <i data-lucide="sun" class="weather-main-icon"></i>
+            </div>
+            <h2 id="res-temp" class="temperature">--°C</h2>
+            <div id="res-condition" class="condition">--</div>
+            <div id="res-city" class="city-name">--</div>
+          </div>
+
+          <!-- Secondary Grid Specs -->
+          <div class="weather-details-grid">
+            <div class="detail-card">
+              <i data-lucide="droplet" class="detail-icon icon-humidity"></i>
+              <div class="detail-info">
+                <span class="detail-label">Humidity</span>
+                <span id="res-humidity" class="detail-value">--%</span>
+              </div>
+            </div>
+            <div class="detail-card">
+              <i data-lucide="wind" class="detail-icon icon-wind"></i>
+              <div class="detail-info">
+                <span class="detail-label">Wind Speed</span>
+                <span id="res-wind" class="detail-value">-- m/s</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- API Key Missing Error State (Hidden by default) -->
+        <div class="state-view guide-state d-none" id="state-api-guide">
+          <div class="guide-header error-glow">
+            <i data-lucide="key-round" class="guide-icon pulse"></i>
+            <h3>API Key Required</h3>
+          </div>
+          <p class="guide-intro">This app requires a free API key from <strong>OpenWeatherMap</strong> to query real-time weather details.</p>
+          
+          <ol class="guide-steps">
+            <li>Go to <a href="https://home.openweathermap.org/users/sign_up" target="_blank" rel="noopener">OpenWeather Sign Up</a> and create a free account.</li>
+            <li>Navigate to the <strong>API Keys</strong> tab in your dashboard and copy your generated key.</li>
+            <li>Open <code class="file-code">script.js</code> in VS Code.</li>
+            <li>Replace <code class="string-code">"YOUR_API_KEY"</code> on <strong>Line 4</strong> with your actual key:
+              <pre><code>const API_KEY = "your_actual_key_here";</code></pre>
+            </li>
+          </ol>
+          <div class="guide-footer">
+            <p class="hint">⚠️ After updating <code>script.js</code>, rebuild your Docker container using <code>docker compose up --build</code> to sync the code changes!</p>
+          </div>
+        </div>
+
+        <!-- General Error State (Hidden by default) -->
+        <div class="state-view error-state d-none" id="state-error">
+          <i data-lucide="alert-triangle" class="error-icon"></i>
+          <h3 id="error-title">City Not Found</h3>
+          <p id="error-desc">We couldn't locate the specified location. Please verify the spelling and try again.</p>
+          <button class="retry-btn" onclick="resetApp()">Try Again</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <p>Served via <span class="badge nginx-badge">Nginx</span> inside a <span class="badge docker-badge">Docker Container</span></p>
+  </footer>
+
+  <!-- App Controller -->
+  <script src="script.js"></script>
+</body>
+</html>
